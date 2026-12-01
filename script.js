@@ -96,7 +96,7 @@
   }
 
   /* ----- Section folds: the "Expand" line eases the body open -----
-     <details class="fold"> in sections 01, 02, 03, 06 and 07. Native toggling snaps,
+     <details class="fold"> in sections 01, 02, 03, 06 and 07 (02 and 03 on phones only). Native toggling snaps,
      so the click is taken over: the .fold-body height is animated both ways
      and [open] is only dropped once the body has folded shut. A click
      mid-flight reverses from wherever the body is. Reduced motion (or no
@@ -139,6 +139,63 @@
       };
     });
   });
+
+  /* ----- Folds that only fold on phones (sections 02 and 03) -----
+     Above 720px these sit open with no Expand line; on phones they behave
+     like the other folds. Without JS they are plain <details> everywhere. */
+  (function () {
+    const folds = document.querySelectorAll('details.fold[data-desktop-open]');
+    if (!folds.length || !window.matchMedia) return;
+    const wide = window.matchMedia('(min-width: 721px)');
+    function apply() {
+      folds.forEach(function (fold) {
+        fold.classList.remove('is-closing');
+        fold.open = wide.matches;
+        fold.classList.toggle('is-static', wide.matches);
+      });
+    }
+    if (wide.addEventListener) wide.addEventListener('change', apply);
+    else if (wide.addListener) wide.addListener(apply);
+    apply();
+  })();
+
+  /* ----- Nav: underline the section being read -----
+     Homepage only. The link whose section crosses a line about a third of
+     the way down the screen gets .is-current; between linked sections
+     (hero, 08, FAQ, contact) nothing is marked. Sub-pages carry the mark
+     in their HTML. */
+  (function () {
+    if (!navLinks) return;
+    const pairs = [];
+    navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      const id = a.getAttribute('href').slice(1);
+      const sec = id && document.getElementById(id);
+      if (sec && sec.classList.contains('section')) pairs.push({ link: a, sec: sec });
+    });
+    if (!pairs.length) return;
+    let current = null;
+    let queued = false;
+    function update() {
+      queued = false;
+      const line = 72 + (window.innerHeight - 72) * 0.33;
+      let hit = null;
+      pairs.forEach(function (p) {
+        const r = p.sec.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) hit = p.link;
+      });
+      if (hit === current) return;
+      if (current) { current.classList.remove('is-current'); current.removeAttribute('aria-current'); }
+      if (hit) { hit.classList.add('is-current'); hit.setAttribute('aria-current', 'true'); }
+      current = hit;
+    }
+    function queue() {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    document.addEventListener('toggle', queue, true);
+    update();
+  })();
 
   /* ----- Back to top (phones; CSS hides it above 720px) ----- */
   (function () {

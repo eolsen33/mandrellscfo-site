@@ -98,6 +98,14 @@ def footer_links(doc, prefix):
     return re.sub(r'<li><a href="([^"]*#services|[^"]*services/[a-z-]+\.html|[a-z-]+\.html)">([^<]+)</a></li>', rep, doc)
 
 
+def set_current(doc, label):
+    """Underline `label` in the primary nav (the shell, a team page, marks Team)."""
+    doc = doc.replace(' class="is-current" aria-current="true"', "")
+    doc, n = re.subn(r'(<a href="[^"]*")(>' + re.escape(label) + r'</a>)', r'\1 class="is-current" aria-current="true"\2', doc, count=1)
+    assert n == 1, label
+    return doc
+
+
 def build():
     shell = open(os.path.join(ROOT, "team", "lisa.html"), encoding="utf-8").read()
     head_end = shell.index("</head>")
@@ -167,6 +175,7 @@ def build():
 '''
         doc = head + shell[head_end:main_a] + main + shell[main_b:]
         doc = footer_links(doc, "")
+        doc = set_current(doc, "Services")
         open(os.path.join(ROOT, "services", s["slug"] + ".html"), "w", encoding="utf-8").write(doc)
         print("built services/" + s["slug"] + ".html")
 

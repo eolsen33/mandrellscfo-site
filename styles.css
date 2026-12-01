@@ -3188,3 +3188,73 @@ a.about-photo:hover .name {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+/* ----------- Nav: the section in view -----------
+   script.js marks the link for the homepage section being read; sub-pages
+   carry the mark in their HTML (service pages: Services, bios: Team, ...). */
+.nav-links a.is-current:not(.nav-cta) { color: var(--accent); }
+.nav-links a.is-current:not(.nav-cta)::after {
+  width: 100%;
+  height: 2px;
+  bottom: 3px;
+}
+@media (max-width: 1120px) {
+  .nav-links a.is-current:not(.nav-cta)::after { display: none; }
+  .nav-links a.is-current:not(.nav-cta) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+  }
+}
+
+/* ----------- Folds that stay open on desktop -----------
+   Sections 02 and 03 fold on phones only. Above 720px script.js opens them
+   and adds .is-static, which drops the Expand line. */
+.fold.is-static > summary { display: none; }
+.fold.is-static .sec-fold-inner { animation: none; padding-top: 8px; }
+
+/* ----------- Sections 06 and 07: Learn more ----------- */
+.more-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-warm-soft);
+  padding: 6px 0 3px;
+  transition: border-color 0.3s var(--ease);
+}
+.more-link:hover { border-bottom-color: var(--accent); }
+.more-link .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.more-link:hover .arrow { transform: translateX(4px); }
+.reason .more-link { grid-column: 2; justify-self: start; }
+@media (max-width: 480px) {
+  .reason .more-link { grid-column: auto; }
+}
+
+/* ----------- Topic pages (why-outsource/, value-added/) ----------- */
+.svc-lead--wide { max-width: 44ch; }
+.svc-related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.svc-related a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-warm-soft);
+  padding: 6px 0 3px;
+  display: inline-block;
+  transition: border-color 0.3s var(--ease);
+}
+.svc-related a:hover { border-bottom-color: var(--accent); }
+.svc-related .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.svc-related a:hover .arrow { transform: translateX(4px); }
