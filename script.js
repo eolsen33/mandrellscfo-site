@@ -7,6 +7,22 @@
 
   document.documentElement.classList.add('js');
 
+  // Google Analytics 4 (client's property, ID from Shane 2026-12-14). Loaded from
+  // here because the CSP blocks inline scripts. Live domain only, so the preview
+  // host and local checks never land in the client's stats. The Google hosts are
+  // allowed in the CSP in .htaccess; change one, change the other.
+  var GA_ID = 'G-X8QWB41BBZ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  if (/^(www\.)?mandrellscfo\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(ga);
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
+
   // Form delivery — Formsubmit today, Web3Forms once the client's key arrives.
   const FORM = { endpoint: "https://formsubmit.co/ajax/cfo@mandrells.com", web3formsKey: "" }; // when the Web3Forms key arrives: set web3formsKey and the endpoint switches automatically
 
@@ -406,6 +422,7 @@
   });
 
   function showSuccess() {
+    window.gtag('event', 'generate_lead', { form: 'intake' });
     if (successCard && intakeGrid) {
       intakeGrid.style.display = 'none';
       successCard.classList.add('visible');
