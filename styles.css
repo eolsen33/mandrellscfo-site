@@ -2842,6 +2842,9 @@ a.about-photo:hover .name {
   }
 }
 
+/* Full: a collage that has to be seen whole, so it keeps its own 2:1 shape at every width. */
+.plate--full img { aspect-ratio: 2 / 1; }
+
 @media (prefers-reduced-motion: reduce) {
   .plate img { transform: none !important; }
 }
@@ -2883,6 +2886,11 @@ a.about-photo:hover .name {
 .section-tint .plate-hero .section-head,
 .section-warm .plate-hero .section-head {
   background: #fff;
+}
+
+/* A full plate is shown whole, so its headline card only nicks the bottom edge. */
+.plate-hero .plate--full + .section-head {
+  margin-top: -14px;
 }
 
 .plate-hero .section-head .index {
